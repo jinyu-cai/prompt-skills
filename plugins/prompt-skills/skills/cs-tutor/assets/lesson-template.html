@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONCEPT · CS Tutor</title>
+<!--
+  CS Tutor lesson page template.
+  Copy this whole file, replace CONCEPT, SUMMARY and every "…", and delete the parts you don't use.
+  Keep the style block and both script blocks unchanged: they give every lesson the same clean look,
+  in light and dark mode.
+
+  Which picture tool to use:
+  - Mermaid (<pre class="mermaid">) for anything with arrows: processes, messages between parties,
+    state machines, memory and pointers, analogy pictures. Mermaid lays the picture out itself,
+    so boxes and labels never overlap.
+  - HTML boxes (.frames, .stack, .row, .cell) for data that changes step by step: stacks, queues,
+    arrays, cache slots, hash buckets.
+  - Inline <svg> only for shapes neither can do, such as a binary tree where left and right matter
+    (circles r=18, levels 70px apart, draw the lines first and the circles on top).
+  Patterns for each are at the bottom of this file.
+
+  Keep every picture readable at full size, because pictures are drawn at their natural size:
+  about five boxes per row at most, four if the arrows carry labels (use "flowchart TB" or
+  split into two figures for more), box labels of two to five words, arrow labels of one to
+  three words, details in the caption, and at most three parties in a sequence diagram.
+  A picture wider than the page scrolls sideways, which is harder to read, so when in doubt
+  go top to bottom.
+-->
+<style>
+  :root {
+    --bg: #f7f7f4; --card: #ffffff; --ink: #1d232b; --muted: #5d6773; --line: #dde2e7;
+    --blue: #2f6feb; --blue-soft: #eaf1ff; --orange: #d9480f; --orange-soft: #fff1e8;
+    --green: #2b8a3e; --green-soft: #ebfbee; --red: #c92a2a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417; --card: #1b1e23; --ink: #e8eaed; --muted: #a3acb6; --line: #2f353d;
+      --blue: #74a7ff; --blue-soft: #1b2a45; --orange: #ff9d5c; --orange-soft: #3a2418;
+      --green: #69db7c; --green-soft: #183322; --red: #ff8787;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 36px 18px 72px; }
+  header h1 { font-size: 30px; line-height: 1.25; margin: 0 0 6px; }
+  header p { color: var(--muted); margin: 0; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin: 22px 0; }
+  section > h2 { font-size: 20px; margin: 0 0 14px; }
+  h3 { font-size: 17px; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  ol, ul { margin: 8px 0; padding-left: 24px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--blue-soft); padding: 1px 5px; border-radius: 5px; }
+  .fix { color: var(--red); font-weight: 600; }
+  .add { color: var(--green); font-weight: 600; }
+  figure { margin: 18px 0; padding: 18px 16px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow-x: auto; }
+  figcaption { color: var(--muted); font-size: 14.5px; text-align: center; margin-top: 12px; }
+  figcaption b { color: var(--ink); }
+  pre.mermaid { margin: 0; background: none; font-family: inherit; text-align: center; }
+  pre.mermaid:not([data-processed]) { text-align: left; color: var(--muted); font-size: 14px; }
+  .mermaid .node.hot rect, .mermaid .node.hot polygon, .mermaid .node.hot circle { fill: var(--orange-soft) !important; stroke: var(--orange) !important; stroke-width: 2px !important; }
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+  .two > figure { margin: 0; }
+  @media (max-width: 640px) { .two { grid-template-columns: 1fr; } section { padding: 18px 16px; } }
+  .frames { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; align-items: flex-end; }
+  .frame { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 112px; }
+  .step { font-size: 14px; color: var(--muted); text-align: center; line-height: 1.4; }
+  .step b { color: var(--ink); }
+  .stack { display: flex; flex-direction: column-reverse; gap: 6px; width: 96px; min-height: 150px; padding: 8px; border: 2.5px solid var(--muted); border-top: none; border-radius: 0 0 10px 10px; }
+  .row { display: flex; gap: 6px; }
+  .cell { min-width: 54px; padding: 8px 10px; text-align: center; font-weight: 650; border: 1.5px solid var(--blue); background: var(--blue-soft); border-radius: 8px; }
+  .cell.hot { border-color: var(--orange); background: var(--orange-soft); }
+  .cell.hit { border-color: var(--green); background: var(--green-soft); }
+  .cell.empty, .cell.gone { border-style: dashed; border-color: var(--line); background: none; color: var(--muted); }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-top: 14px; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .legend .k-blue::before { background: var(--blue-soft); border: 1.5px solid var(--blue); }
+  .legend .k-orange::before { background: var(--orange-soft); border: 1.5px solid var(--orange); }
+  .legend .k-green::before { background: var(--green-soft); border: 1.5px solid var(--green); }
+  .breaks { border-left: 4px solid var(--orange); padding: 8px 14px; background: var(--orange-soft); border-radius: 0 8px 8px 0; }
+  .question { border-left: 4px solid var(--blue); padding: 12px 16px; background: var(--blue-soft); border-radius: 0 10px 10px 0; font-weight: 600; }
+  .review { border: 2px solid var(--blue); }
+  .brief { background: var(--blue-soft); border: 1px solid var(--blue); }
+  .brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .brief-grid > div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .brief-grid b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  @media (max-width: 640px) { .brief-grid { grid-template-columns: 1fr; } }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js"></script>
+<script>
+  (function () {
+    var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var c = dark
+      ? { node: "#1b2a45", border: "#74a7ff", text: "#e8eaed", line: "#a3acb6", note: "#3a2418", noteBorder: "#ff9d5c", bg: "#121417" }
+      : { node: "#eaf1ff", border: "#2f6feb", text: "#1d232b", line: "#5d6773", note: "#fff1e8", noteBorder: "#d9480f", bg: "#f7f7f4" };
+    if (!window.mermaid) return;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      securityLevel: "antiscript",
+      fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, 'PingFang SC', sans-serif",
+      themeVariables: {
+        fontSize: "16px", background: c.bg, textColor: c.text, lineColor: c.line,
+        primaryColor: c.node, primaryBorderColor: c.border, primaryTextColor: c.text,
+        secondaryColor: c.note, secondaryBorderColor: c.noteBorder, secondaryTextColor: c.text,
+        tertiaryColor: c.bg, tertiaryBorderColor: c.line, tertiaryTextColor: c.text,
+        edgeLabelBackground: c.bg, clusterBkg: c.bg, clusterBorder: c.line,
+        actorBkg: c.node, actorBorder: c.border, actorTextColor: c.text, actorLineColor: c.line,
+        signalColor: c.line, signalTextColor: c.text,
+        noteBkgColor: c.note, noteBorderColor: c.noteBorder, noteTextColor: c.text,
+        labelBoxBkgColor: c.node, labelBoxBorderColor: c.border, labelTextColor: c.text
+      },
+      flowchart: { useMaxWidth: false, curve: "basis", padding: 12, nodeSpacing: 40, rankSpacing: 48, htmlLabels: true },
+      sequence: { useMaxWidth: false, mirrorActors: false, width: 110, height: 46, actorMargin: 50, messageMargin: 36,
+                  actorFontSize: 15, messageFontSize: 15, noteFontSize: 14 },
+      state: { useMaxWidth: false }
+    });
+  })();
+</script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>CONCEPT</h1>
+    <p>CS Tutor lesson</p>
+  </header>
+
+  <section id="brief" class="brief">
+    <h2>⚡ Brief version</h2>
+    <!-- One sentence per card, about 20 words each, so the whole idea reads in half a minute.
+         Say only what the sections below explain, and keep the answer to the Your Turn question out. -->
+    <div class="brief-grid">
+      <div><b>📌 What it is</b>…</div>
+      <div><b>🎯 Why it exists</b>…</div>
+      <div><b>⚙️ How it works</b>…</div>
+      <div><b>💡 Think of it as</b>…</div>
+    </div>
+  </section>
+
+  <section id="outline">
+    <h2>1 · Structured Outline</h2>
+    <p><b>Core Definition</b> — …</p>
+    <p><b>Problem Solved (Pain Points)</b> — …</p>
+    <!-- Corrections and additions to my notes: <span class="fix">⚠️ Fix:</span> … and <span class="add">➕ Added:</span> … -->
+
+    <h3>How It Works</h3>
+    <figure>
+      <!-- Figure 1: the mechanism. Pick a pattern from the bottom of this file. -->
+      <figcaption><b>Figure 1.</b> …</figcaption>
+    </figure>
+    <ol>
+      <li>…</li>
+    </ol>
+
+    <h3>Pros / Cons</h3>
+    <!-- Or "CONCEPT vs. ALTERNATIVE": a .two side-by-side figure, then a short table. -->
+    <table>
+      <tr><th></th><th>…</th><th>…</th></tr>
+      <tr><td>…</td><td>…</td><td>…</td></tr>
+    </table>
+  </section>
+
+  <section id="plain">
+    <h2>2 · In Plain English</h2>
+    <figure>
+      <!-- The analogy picture: emoji + everyday name, technical term in brackets underneath. -->
+      <figcaption><b>Figure N.</b> …</figcaption>
+    </figure>
+    <p>…</p>
+    <p class="breaks"><b>Where the analogy breaks:</b> …</p>
+  </section>
+
+  <section id="turn">
+    <h2>3 · Your Turn</h2>
+    <p class="question">❓ …</p>
+    <p>Answer in the chat. New figures and your Review Card will appear below as we go.</p>
+  </section>
+
+  <!-- During the question loop, add figures here and keep numbering them:
+  <section id="practice">
+    <h2>Practice</h2>
+    <figure> … <figcaption><b>Figure N.</b> …</figcaption></figure>
+  </section>
+  -->
+
+  <!-- At mastery, add the Review Card last:
+  <section id="review" class="review">
+    <h2>📝 Review Card</h2>
+    <p><b>Definition</b> — …</p>
+    <ul><li>…</li><li>…</li></ul>
+    <p><b>Analogy</b> — …</p>
+    <p><b>Watch out:</b> …</p>
+  </section>
+  -->
+</main>
+
+<!--
+  ================= PICTURE PATTERNS (copy one into a <figure>) =================
+
+  A process, with one highlighted step (:::hot):
+  <pre class="mermaid">
+  flowchart LR
+    a["Client sends request"] -->|"HTTP GET"| b{"In the cache?"}
+    b -->|"yes"| c["Return the copy"]
+    b -->|"no"| d["Ask the server"]:::hot
+    d --> c
+  </pre>
+
+  Messages between parties over time:
+  <pre class="mermaid">
+  sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C->>S: SYN
+    S-->>C: SYN-ACK
+    C->>S: ACK
+    Note over C,S: connection open
+  </pre>
+
+  States and the events that move between them:
+  <pre class="mermaid">
+  stateDiagram-v2
+    direction LR
+    [*] --> Ready: admitted
+    Ready --> Running: dispatch
+    Running --> Ready: timeout
+    Running --> Waiting: wait for I/O
+    Waiting --> Ready: I/O done
+    Running --> [*]: exit
+  </pre>
+
+  Memory and pointers:
+  <pre class="mermaid">
+  flowchart LR
+    p["p<br>address 0x7ff0"] -->|"points to"| x["0x7ff0<br>value 42"]
+  </pre>
+
+  The analogy picture (emoji, everyday name, technical term in brackets):
+  <pre class="mermaid">
+  flowchart LR
+    you["🧑‍🎓 You<br>(CPU)"] -->|"check first"| desk["🗂️ Desk<br>(cache)"]
+    desk -->|"not there"| lib["🏛️ Library<br>(RAM)"]
+  </pre>
+
+  Frames, one per step (a stack; orange = what changed, dashed = just removed):
+  <div class="frames">
+    <div class="frame"><div class="stack"><div class="cell hot">5</div></div><div class="step"><b>1 · push(5)</b></div></div>
+    <div class="frame"><div class="stack"><div class="cell">5</div><div class="cell hot">8</div></div><div class="step"><b>2 · push(8)</b></div></div>
+    <div class="frame"><div class="stack"><div class="cell">5</div><div class="cell gone">8</div></div><div class="step"><b>3 · pop() → 8</b></div></div>
+  </div>
+  <div class="legend"><span class="k-orange">changed</span><span class="k-blue">unchanged</span></div>
+
+  A row of slots (an array, a queue, cache lines, hash buckets): use <div class="row"> instead of .stack.
+
+  Side by side (a comparison): two figures in <div class="two"> … </div>, drawn the same way,
+  so only the difference stands out.
+-->
+</body>
+</html>

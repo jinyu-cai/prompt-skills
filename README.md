@@ -13,6 +13,9 @@ automatically discoverable workflows.
 
 - `learn-new-topic` — Teach a complete beginner with a knowledge map, a
   researched real-world case, staged explanations, and understanding checks.
+- `cs-tutor` — Teach a computer-science concept picture-first: an HTML lesson
+  page with a brief version, real diagrams, and an everyday-analogy picture,
+  then one Socratic question at a time until you can apply and explain it.
 
 ### Install for local testing
 
@@ -24,6 +27,16 @@ codex plugin marketplace add jinyu-cai/prompt-skills --ref main
 
 Then open the ChatGPT desktop app, select ChatGPT **Work** or **Codex**, open
 **Plugins**, choose the marketplace source, and install **Prompt Skills**.
+
+### Use a skill in Claude Code or Antigravity
+
+Each folder in `plugins/prompt-skills/skills/` is a standard Agent Skill. Copy
+or symlink it into the agent's skills folder:
+
+- Claude Code: `~/.claude/skills/<skill-name>/`
+- Antigravity: `~/.gemini/config/skills/<skill-name>/`
+
+Then call it by name, for example `/cs-tutor TCP handshake`.
 
 ### ChatGPT web availability
 

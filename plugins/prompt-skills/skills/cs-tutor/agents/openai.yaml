@@ -1,0 +1,4 @@
+interface:
+  display_name: "CS Tutor"
+  short_description: "Picture-first CS lessons with diagrams and checks"
+  default_prompt: "Use $cs-tutor to teach me a computer-science concept from my notes."
